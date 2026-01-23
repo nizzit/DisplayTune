@@ -13,7 +13,7 @@ FILES = extension.js \
 
 SCHEMA_FILES = $(SCHEMA_DIR)/org.gnome.shell.extensions.saturation-simple.gschema.xml
 
-.PHONY: all build install uninstall clean enable disable prefs reload pack
+.PHONY: all build install uninstall clean enable disable prefs reload pack test-prefs
 
 all: build
 
@@ -64,6 +64,10 @@ prefs:
 reload: disable enable
 	@echo "Extension reloaded!"
 
+# Test preferences (build, install, and open prefs)
+test-prefs: build install prefs
+	@echo "Preferences window opened for testing!"
+
 # Create distribution package
 pack: build
 	@echo "Creating distribution package..."
@@ -92,6 +96,7 @@ help:
 	@echo "  make disable    - Disable the extension"
 	@echo "  make prefs      - Open preferences window"
 	@echo "  make reload     - Reload extension (disable + enable)"
+	@echo "  make test-prefs - Build, install, and open preferences for testing"
 	@echo "  make pack       - Create distribution zip package"
 	@echo "  make clean      - Remove build artifacts"
 	@echo "  make help       - Show this help message"

@@ -9,6 +9,9 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
 
+        // Set window size to fit content
+        window.set_default_size(700, 700);
+
         // Create preferences page
         const page = new Adw.PreferencesPage({
             title: _('General'),
@@ -19,7 +22,6 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         // Saturation group
         const satGroup = new Adw.PreferencesGroup({
             title: _('Saturation'),
-            description: _('Adjust screen saturation level')
         });
         page.add(satGroup);
 
@@ -39,6 +41,8 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
             digits: 2,
             hexpand: true,
             draw_value: true,
+            margin_start: 30,
+            margin_end: 30,
         });
 
         // Add marks for reference points
@@ -73,7 +77,6 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         // Contrast group
         const contrastGroup = new Adw.PreferencesGroup({
             title: _('Contrast'),
-            description: _('Adjust screen contrast level')
         });
         page.add(contrastGroup);
 
@@ -93,6 +96,8 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
             digits: 2,
             hexpand: true,
             draw_value: true,
+            margin_start: 30,
+            margin_end: 30,
         });
 
         // Add marks for reference points
@@ -128,7 +133,6 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         // Brightness group
         const brightnessGroup = new Adw.PreferencesGroup({
             title: _('Brightness'),
-            description: _('Adjust screen brightness level')
         });
         page.add(brightnessGroup);
 
@@ -148,6 +152,8 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
             digits: 2,
             hexpand: true,
             draw_value: true,
+            margin_start: 30,
+            margin_end: 30,
         });
 
         // Add marks for reference points
@@ -181,3 +187,4 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         });
     }
 }
+
