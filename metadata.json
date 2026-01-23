@@ -1,0 +1,8 @@
+{
+  "uuid": "saturation-simple@example.com",
+  "name": "Simple Saturation",
+  "description": "Adjust screen saturation, contrast, and brightness using Clutter effects. Simple and performant.",
+  "shell-version": ["49"],
+  "settings-schema": "org.gnome.shell.extensions.saturation-simple",
+  "url": "https://github.com/example/saturation-simple"
+}

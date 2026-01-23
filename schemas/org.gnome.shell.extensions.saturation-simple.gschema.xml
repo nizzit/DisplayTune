@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.saturation-simple" path="/org/gnome/shell/extensions/saturation-simple/">
+    <key name="saturation-factor" type="d">
+      <default>1.0</default>
+      <range min="0.0" max="1.0"/>
+      <summary>Saturation Factor</summary>
+      <description>Screen saturation level: 0.0 = grayscale, 1.0 = normal</description>
+    </key>
+    <key name="contrast-factor" type="d">
+      <default>0.0</default>
+      <range min="-0.25" max="0.25"/>
+      <summary>Contrast Factor</summary>
+      <description>Screen contrast adjustment: -0.25 = minimum, 0.0 = normal, 0.25 = maximum</description>
+    </key>
+    <key name="brightness-factor" type="d">
+      <default>0.0</default>
+      <range min="-0.25" max="0.25"/>
+      <summary>Brightness Factor</summary>
+      <description>Screen brightness adjustment: -0.25 = darker, 0.0 = normal, 0.25 = brighter</description>
+    </key>
+  </schema>
+</schemalist>
