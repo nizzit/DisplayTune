@@ -19,5 +19,15 @@
       <summary>Brightness Factor</summary>
       <description>Screen brightness adjustment: -0.25 = darker, 0.0 = normal, 0.25 = brighter</description>
     </key>
+    <key name="apply-to-multi-monitor" type="b">
+      <default>false</default>
+      <summary>Apply to Multi-Monitor Setup</summary>
+      <description>When enabled, settings apply to multi-monitor configurations. When disabled, settings only apply when a single monitor is connected.</description>
+    </key>
+    <key name="built-in-monitor-only" type="b">
+      <default>false</default>
+      <summary>Apply Only to Built-in Monitor</summary>
+      <description>When enabled, settings only apply when the built-in monitor is active. When disabled, settings apply to any monitor.</description>
+    </key>
   </schema>
 </schemalist>

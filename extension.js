@@ -16,6 +16,8 @@ export default class SaturationSimpleExtension extends Extension {
     _settingsChangedId = 0;
     _contrastChangedId = 0;
     _brightnessChangedId = 0;
+    _multiMonitorChangedId = 0;
+    _builtInMonitorChangedId = 0;
 
     enable() {
         this._settings = this.getSettings();
@@ -40,6 +42,14 @@ export default class SaturationSimpleExtension extends Extension {
             this._updateEffect();
         });
 
+        this._multiMonitorChangedId = this._settings.connect('changed::apply-to-multi-monitor', () => {
+            this._updateEffect();
+        });
+
+        this._builtInMonitorChangedId = this._settings.connect('changed::built-in-monitor-only', () => {
+            this._updateEffect();
+        });
+
         // Apply initial effect
         this._updateEffect();
     }
@@ -47,6 +57,49 @@ export default class SaturationSimpleExtension extends Extension {
     _updateEffect() {
         // Remove existing effects
         this._removeEffect();
+
+        // Check monitor count
+        const monitorCount = Main.layoutManager.monitors.length;
+        const applyToMultiMonitor = this._settings.get_boolean('apply-to-multi-monitor');
+
+        // If multi-monitor setting is disabled and more than one monitor is connected, don't apply effects
+        if (!applyToMultiMonitor && monitorCount > 1) {
+            return;
+        }
+
+        // Check if we should only apply to built-in monitor
+        const builtInMonitorOnly = this._settings.get_boolean('built-in-monitor-only');
+        if (builtInMonitorOnly) {
+            // Check if any built-in monitor is active
+            const monitors = Main.layoutManager.monitors;
+            let hasBuiltInMonitor = false;
+            
+            for (let i = 0; i < monitors.length; i++) {
+                const monitor = monitors[i];
+                // Check if this is a built-in monitor (typically eDP-1, LVDS, etc.)
+                // We check the primary monitor or look for internal display characteristics
+                const backend = Meta.get_backend();
+                const monitorManager = backend.get_monitor_manager();
+                
+                // Get all logical monitors
+                for (let logicalMonitor of monitorManager.get_logical_monitors()) {
+                    // Check if this logical monitor is built-in (internal)
+                    if (logicalMonitor.is_laptop_panel) {
+                        hasBuiltInMonitor = true;
+                        break;
+                    }
+                }
+                
+                if (hasBuiltInMonitor) {
+                    break;
+                }
+            }
+            
+            // If built-in monitor only is enabled and no built-in monitor is found, don't apply effects
+            if (!hasBuiltInMonitor) {
+                return;
+            }
+        }
 
         const uiGroup = Main.uiGroup;
 
@@ -105,6 +158,16 @@ export default class SaturationSimpleExtension extends Extension {
         if (this._brightnessChangedId) {
             this._settings.disconnect(this._brightnessChangedId);
             this._brightnessChangedId = 0;
+        }
+
+        if (this._multiMonitorChangedId) {
+            this._settings.disconnect(this._multiMonitorChangedId);
+            this._multiMonitorChangedId = 0;
+        }
+
+        if (this._builtInMonitorChangedId) {
+            this._settings.disconnect(this._builtInMonitorChangedId);
+            this._builtInMonitorChangedId = 0;
         }
 
         // Remove effects

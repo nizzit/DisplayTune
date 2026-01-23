@@ -149,6 +149,62 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         settings.connect('changed::brightness-factor', () => {
             brightnessAdjustment.set_value(settings.get_double('brightness-factor'));
         });
+
+        // Multi-monitor configuration group
+        const multiMonitorGroup = new Adw.PreferencesGroup({
+            title: _('Multi-Monitor Configuration'),
+        });
+        page.add(multiMonitorGroup);
+
+        // Create switch row for multi-monitor setting
+        const multiMonitorRow = new Adw.ActionRow({
+            title: _('Apply to Multi-Monitor Setup'),
+            subtitle: _('When disabled, settings only apply with a single monitor connected'),
+        });
+        
+        const multiMonitorSwitch = new Gtk.Switch({
+            active: settings.get_boolean('apply-to-multi-monitor'),
+            valign: Gtk.Align.CENTER,
+        });
+        
+        multiMonitorRow.add_suffix(multiMonitorSwitch);
+        multiMonitorRow.activatable_widget = multiMonitorSwitch;
+        multiMonitorGroup.add(multiMonitorRow);
+
+        // Bind switch to settings
+        multiMonitorSwitch.connect('notify::active', () => {
+            settings.set_boolean('apply-to-multi-monitor', multiMonitorSwitch.get_active());
+        });
+
+        // Update switch when settings change externally
+        settings.connect('changed::apply-to-multi-monitor', () => {
+            multiMonitorSwitch.set_active(settings.get_boolean('apply-to-multi-monitor'));
+        });
+
+        // Create switch row for built-in monitor only setting
+        const builtInMonitorRow = new Adw.ActionRow({
+            title: _('Apply Only to Built-in Monitor'),
+            subtitle: _('When enabled, settings only apply when the built-in monitor is active'),
+        });
+        
+        const builtInMonitorSwitch = new Gtk.Switch({
+            active: settings.get_boolean('built-in-monitor-only'),
+            valign: Gtk.Align.CENTER,
+        });
+        
+        builtInMonitorRow.add_suffix(builtInMonitorSwitch);
+        builtInMonitorRow.activatable_widget = builtInMonitorSwitch;
+        multiMonitorGroup.add(builtInMonitorRow);
+
+        // Bind switch to settings
+        builtInMonitorSwitch.connect('notify::active', () => {
+            settings.set_boolean('built-in-monitor-only', builtInMonitorSwitch.get_active());
+        });
+
+        // Update switch when settings change externally
+        settings.connect('changed::built-in-monitor-only', () => {
+            builtInMonitorSwitch.set_active(settings.get_boolean('built-in-monitor-only'));
+        });
     }
 }
 
