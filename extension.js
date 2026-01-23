@@ -18,6 +18,7 @@ export default class SaturationSimpleExtension extends Extension {
     _brightnessChangedId = 0;
     _multiMonitorChangedId = 0;
     _builtInMonitorChangedId = 0;
+    _monitorsChangedId = 0;
 
     enable() {
         this._settings = this.getSettings();
@@ -47,6 +48,12 @@ export default class SaturationSimpleExtension extends Extension {
         });
 
         this._builtInMonitorChangedId = this._settings.connect('changed::built-in-monitor-only', () => {
+            this._updateEffect();
+        });
+
+        // Listen to monitor changes (connect/disconnect)
+        this._monitorsChangedId = Main.layoutManager.connect('monitors-changed', () => {
+            console.log('[Saturation Simple] Monitors changed, updating effects...');
             this._updateEffect();
         });
 
@@ -200,6 +207,12 @@ export default class SaturationSimpleExtension extends Extension {
         if (this._builtInMonitorChangedId) {
             this._settings.disconnect(this._builtInMonitorChangedId);
             this._builtInMonitorChangedId = 0;
+        }
+
+        // Disconnect monitor change listener
+        if (this._monitorsChangedId) {
+            Main.layoutManager.disconnect(this._monitorsChangedId);
+            this._monitorsChangedId = 0;
         }
 
         // Remove effects
