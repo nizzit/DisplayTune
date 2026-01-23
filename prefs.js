@@ -10,7 +10,7 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         const settings = this.getSettings();
 
         // Set window size to fit content
-        window.set_default_size(700, 700);
+        window.set_default_size(700, 400);
 
         // Create preferences page
         const page = new Adw.PreferencesPage({
@@ -19,11 +19,11 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         });
         window.add(page);
 
-        // Saturation group
-        const satGroup = new Adw.PreferencesGroup({
-            title: _('Saturation'),
+        // Main settings group
+        const settingsGroup = new Adw.PreferencesGroup({
+            title: _('Display Adjustments'),
         });
-        page.add(satGroup);
+        page.add(settingsGroup);
 
         // Create adjustment for saturation (0.0 to 1.0)
         const saturationAdjustment = new Gtk.Adjustment({
@@ -39,9 +39,9 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
             orientation: Gtk.Orientation.HORIZONTAL,
             adjustment: saturationAdjustment,
             digits: 2,
-            hexpand: true,
+            hexpand: false,
             draw_value: true,
-            margin_start: 30,
+            width_request: 400,
             margin_end: 30,
         });
 
@@ -50,19 +50,11 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         saturationScale.add_mark(1.0, Gtk.PositionType.BOTTOM, _('Normal'));
 
         // Create row for scale
-        const scaleRow = new Adw.PreferencesRow({
-            title: _('Saturation Level'),
-            child: saturationScale
+        const scaleRow = new Adw.ActionRow({
+            title: _('Saturation'),
         });
-        satGroup.add(scaleRow);
-
-        // Create spin row for precise input
-        const spinRow = new Adw.SpinRow({
-            title: _('Precise Value'),
-            adjustment: saturationAdjustment,
-            digits: 3,
-        });
-        satGroup.add(spinRow);
+        scaleRow.add_suffix(saturationScale);
+        settingsGroup.add(scaleRow);
 
         // Bind adjustment to settings
         saturationAdjustment.connect('value-changed', () => {
@@ -73,12 +65,6 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         settings.connect('changed::saturation-factor', () => {
             saturationAdjustment.set_value(settings.get_double('saturation-factor'));
         });
-
-        // Contrast group
-        const contrastGroup = new Adw.PreferencesGroup({
-            title: _('Contrast'),
-        });
-        page.add(contrastGroup);
 
         // Create adjustment for contrast (-0.25 to 0.25)
         const contrastAdjustment = new Gtk.Adjustment({
@@ -94,9 +80,9 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
             orientation: Gtk.Orientation.HORIZONTAL,
             adjustment: contrastAdjustment,
             digits: 2,
-            hexpand: true,
+            hexpand: false,
             draw_value: true,
-            margin_start: 30,
+            width_request: 400,
             margin_end: 30,
         });
 
@@ -106,19 +92,11 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         contrastScale.add_mark(0.25, Gtk.PositionType.BOTTOM, _('High'));
 
         // Create row for contrast scale
-        const contrastScaleRow = new Adw.PreferencesRow({
-            title: _('Contrast Level'),
-            child: contrastScale
+        const contrastScaleRow = new Adw.ActionRow({
+            title: _('Contrast'),
         });
-        contrastGroup.add(contrastScaleRow);
-
-        // Create spin row for precise contrast input
-        const contrastSpinRow = new Adw.SpinRow({
-            title: _('Precise Value'),
-            adjustment: contrastAdjustment,
-            digits: 3,
-        });
-        contrastGroup.add(contrastSpinRow);
+        contrastScaleRow.add_suffix(contrastScale);
+        settingsGroup.add(contrastScaleRow);
 
         // Bind contrast adjustment to settings
         contrastAdjustment.connect('value-changed', () => {
@@ -129,12 +107,6 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         settings.connect('changed::contrast-factor', () => {
             contrastAdjustment.set_value(settings.get_double('contrast-factor'));
         });
-
-        // Brightness group
-        const brightnessGroup = new Adw.PreferencesGroup({
-            title: _('Brightness'),
-        });
-        page.add(brightnessGroup);
 
         // Create adjustment for brightness (-0.25 to 0.25)
         const brightnessAdjustment = new Gtk.Adjustment({
@@ -150,9 +122,9 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
             orientation: Gtk.Orientation.HORIZONTAL,
             adjustment: brightnessAdjustment,
             digits: 2,
-            hexpand: true,
+            hexpand: false,
             draw_value: true,
-            margin_start: 30,
+            width_request: 400,
             margin_end: 30,
         });
 
@@ -162,19 +134,11 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         brightnessScale.add_mark(0.25, Gtk.PositionType.BOTTOM, _('Brighter'));
 
         // Create row for brightness scale
-        const brightnessScaleRow = new Adw.PreferencesRow({
-            title: _('Brightness Level'),
-            child: brightnessScale
+        const brightnessScaleRow = new Adw.ActionRow({
+            title: _('Brightness'),
         });
-        brightnessGroup.add(brightnessScaleRow);
-
-        // Create spin row for precise brightness input
-        const brightnessSpinRow = new Adw.SpinRow({
-            title: _('Precise Value'),
-            adjustment: brightnessAdjustment,
-            digits: 3,
-        });
-        brightnessGroup.add(brightnessSpinRow);
+        brightnessScaleRow.add_suffix(brightnessScale);
+        settingsGroup.add(brightnessScaleRow);
 
         // Bind brightness adjustment to settings
         brightnessAdjustment.connect('value-changed', () => {
