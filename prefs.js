@@ -10,7 +10,7 @@ export default class SaturationSimplePreferences extends ExtensionPreferences {
         const settings = this.getSettings();
 
         // Set window size to fit content
-        window.set_default_size(700, 400);
+        window.set_default_size(700, 575);
 
         // Create preferences page
         const page = new Adw.PreferencesPage({

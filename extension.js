@@ -70,33 +70,65 @@ export default class SaturationSimpleExtension extends Extension {
         // Check if we should only apply to built-in monitor
         const builtInMonitorOnly = this._settings.get_boolean('built-in-monitor-only');
         if (builtInMonitorOnly) {
-            // Check if any built-in monitor is active
-            const monitors = Main.layoutManager.monitors;
             let hasBuiltInMonitor = false;
             
-            for (let i = 0; i < monitors.length; i++) {
-                const monitor = monitors[i];
-                // Check if this is a built-in monitor (typically eDP-1, LVDS, etc.)
-                // We check the primary monitor or look for internal display characteristics
-                const backend = Meta.get_backend();
-                const monitorManager = backend.get_monitor_manager();
-                
-                // Get all logical monitors
-                for (let logicalMonitor of monitorManager.get_logical_monitors()) {
-                    // Check if this logical monitor is built-in (internal)
-                    if (logicalMonitor.is_laptop_panel) {
+            console.log('[Saturation Simple] Checking for built-in monitor...');
+            
+            try {
+                // Try to get monitor manager from global.backend
+                const backend = global.backend;
+                if (backend) {
+                    const monitorManager = backend.get_monitor_manager();
+                    const logicalMonitors = monitorManager.get_logical_monitors();
+                    
+                    console.log('[Saturation Simple] Logical monitors count:', logicalMonitors.length);
+                    
+                    for (let i = 0; i < logicalMonitors.length; i++) {
+                        const logicalMonitor = logicalMonitors[i];
+                        
+                        // Get the connector name to identify built-in monitors
+                        // Built-in monitors typically have connectors like eDP-1, LVDS-1, DSI-1
+                        const monitors = logicalMonitor.get_monitors();
+                        for (let monitor of monitors) {
+                            const connector = monitor.get_connector();
+                            const isBuiltIn = connector && (
+                                connector.startsWith('eDP') || 
+                                connector.startsWith('LVDS') || 
+                                connector.startsWith('DSI')
+                            );
+                            
+                            console.log(`[Saturation Simple] Monitor connector: ${connector}, is built-in: ${isBuiltIn}`);
+                            
+                            if (isBuiltIn) {
+                                hasBuiltInMonitor = true;
+                            }
+                        }
+                    }
+                } else {
+                    console.log('[Saturation Simple] Backend not available, checking primary monitor');
+                    // Fallback: assume primary monitor is built-in if only one monitor exists
+                    const monitors = Main.layoutManager.monitors;
+                    if (monitors.length === 1) {
                         hasBuiltInMonitor = true;
-                        break;
+                        console.log('[Saturation Simple] Single monitor detected, assuming built-in');
                     }
                 }
-                
-                if (hasBuiltInMonitor) {
-                    break;
+            } catch (e) {
+                console.error('[Saturation Simple] Error detecting monitors:', e);
+                console.error('[Saturation Simple] Stack:', e.stack);
+                // Fallback: assume built-in monitor exists if only one monitor
+                const monitors = Main.layoutManager.monitors;
+                if (monitors.length === 1) {
+                    hasBuiltInMonitor = true;
+                    console.log('[Saturation Simple] Fallback: Single monitor detected, assuming built-in');
                 }
             }
             
+            console.log('[Saturation Simple] Has built-in monitor:', hasBuiltInMonitor);
+            
             // If built-in monitor only is enabled and no built-in monitor is found, don't apply effects
             if (!hasBuiltInMonitor) {
+                console.log('[Saturation Simple] No built-in monitor found, skipping effects');
                 return;
             }
         }
