@@ -6,10 +6,10 @@ import Meta from 'gi://Meta';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-const EFFECT_DESAT = 'saturation-simple-effect';
-const EFFECT_BC = 'saturation-simple-bc';
+const EFFECT_DESAT = 'display-tune-effect';
+const EFFECT_BC = 'display-tune-bc';
 
-export default class SaturationSimpleExtension extends Extension {
+export default class DisplayTuneExtension extends Extension {
     _settings = null;
     _effect = null;
     _bcEffect = null;

@@ -1,6 +1,6 @@
-# Makefile for Simple Saturation GNOME Shell Extension
+# Makefile for DisplayTune GNOME Shell Extension
 
-UUID = saturation-simple@example.com
+UUID = display-tune@example.com
 INSTALL_DIR = $(HOME)/.local/share/gnome-shell/extensions/$(UUID)
 BUILD_DIR = build
 SCHEMA_DIR = schemas
@@ -11,7 +11,7 @@ FILES = extension.js \
         metadata.json \
         README.md
 
-SCHEMA_FILES = $(SCHEMA_DIR)/org.gnome.shell.extensions.saturation-simple.gschema.xml
+SCHEMA_FILES = $(SCHEMA_DIR)/org.gnome.shell.extensions.display-tune.gschema.xml
 
 .PHONY: all build install uninstall clean enable disable prefs reload pack
 
@@ -83,7 +83,7 @@ clean:
 
 # Show help
 help:
-	@echo "Simple Saturation Extension - Makefile targets:"
+	@echo "DisplayTune Extension - Makefile targets:"
 	@echo ""
 	@echo "  make build      - Compile schemas"
 	@echo "  make install    - Install extension to ~/.local/share/gnome-shell/extensions/"

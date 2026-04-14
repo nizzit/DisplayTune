@@ -1,4 +1,4 @@
-# Simple Saturation
+# DisplayTune
 
 A GNOME Shell extension for adjusting screen saturation, contrast, and brightness with a simple slider interface.
 
