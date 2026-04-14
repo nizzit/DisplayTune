@@ -1,8 +1,8 @@
 {
-  "uuid": "saturation-simple@example.com",
-  "name": "Simple Saturation",
+  "uuid": "display-tune@example.com",
+  "name": "DisplayTune",
   "description": "Adjust screen saturation, contrast, and brightness using Clutter effects. Simple and performant.",
-  "shell-version": ["49"],
-  "settings-schema": "org.gnome.shell.extensions.saturation-simple",
-  "url": "https://github.com/example/saturation-simple"
+  "shell-version": ["49", "50"],
+  "settings-schema": "org.gnome.shell.extensions.display-tune",
+  "url": "https://github.com/example/display-tune"
 }
